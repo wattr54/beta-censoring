@@ -1,3 +1,4 @@
+using BetaCensor.Caching;
 using BetaCensor.Core.Messaging;
 using BetaCensor.Server;
 using BetaCensor.Server.Discovery;
@@ -19,9 +20,15 @@ builder.Configuration
     .AddConfigFile("config")
     .AddConfigFile("stickers")
     .AddConfigFile("beta-config");
+    
+builder.Configuration
+    .AddEnvironmentVariables("BCS_")
+    .AddCommandLine(args);
 
 builder.Host.UseSystemd();
 builder.Host.UseWindowsService();
+
+builder.WebHost.UseConfiguration(builder.Configuration);
 
 //TODO: while effective (and clean), this is kind of a bad hack
 // we should add a runtimeSettings.json, use the csproj to include it as an embedded resource
@@ -107,6 +114,8 @@ builder.Services.AddStickerService(builder.Environment);
 
 builder.Services.AddScoped<MatchOptions>(ServerConfigurationExtensions.BuildMatchOptions);
 builder.Services.AddSingleton<CensorCore.Censoring.GlobalCensorOptions>(ServerConfigurationExtensions.BuildCensorOptions);
+
+builder.Services.EnableCaching(cache => cache.AddHandler().AddOptions());
 
 
 var app = builder.Build();

@@ -11,7 +11,7 @@ Performance for something as complex as Beta Censoring is not an easy topic to d
 
 ### Checking Server Performance
 
-The Beta Censoring server includes a basic web dashbaord to give a rough idea of the performance of the server. To check it, just open your browser and navigate to [`http://beta-censoring.local:2382/`](http://beta-censoring.local:2382/) and you should see a simple status panel to check the details of your server. Click the Performance tab to view a quick summary of performance metrics.
+The Beta Censoring server includes a basic web dashboard to give a rough idea of the performance of the server. To check it, just open your browser and navigate to [`http://beta-censoring.local:2382/`](http://beta-censoring.local:2382/) and you should see a simple status panel to check the details of your server. Click the Performance tab to view a quick summary of performance metrics.
 
 > If that URL doesn't work, try directly navigating to the server URL. For example, that would be [`http://localhost:2382`](http://localhost:2382) on the PC you're running the server on.
 
@@ -38,6 +38,12 @@ Additionally, obfuscation is applied last and to the whole image so it can have 
 As you'd expect, the larger an image the harder it is to both detect matches and censor those matches. Beta Censoring will always scale large images down for the AI (to improve performance) but will then apply censoring to the full-size image and return the censored images at full resolution. This improves quality but does slow the server down when censoring very large images.
 
 If you're seeing significant performance degradation with large images, raise an issue on GitHub and we will look into methods to improve this.
+
+### Caching
+
+If caching is enabled, this will noticeably speed up censoring when the same image might be requested multiple times, but at the cost of memory usage. The AI/results cache will speed things up if you're seeing slowdowns from the AI inference section of a request and will have a smaller effect on memory usage. Conversely, enabling the censoring cache will noticeably speed up the censoring part of a request, but will noticeably increase memory usage in kind.
+
+Check the [configuration guide](./configuration#caching-configuration) for details on enabling/disabling the caches.
 
 ### Experimental Features
 

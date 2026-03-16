@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BetaCensor.Caching;
 using BetaCensor.Web.Performance;
 using CensorCore;
 using CensorCore.Censoring;
@@ -31,6 +32,7 @@ public static class ServerConfigurationExtensions {
             defaults.PaddingScale = matchOpts.PaddingScale ?? defaults.PaddingScale;
             defaults.ClassStrength = matchOpts.ClassStrength ?? new Dictionary<string, float>();
             defaults.ForcePixelBackground = matchOpts.ForcePixelBackground ?? false;
+            defaults.LayerModifier = (matchOpts.LayerModifier != null && matchOpts.LayerModifier.Any()) ? matchOpts.LayerModifier : new Dictionary<string, int> {["EYES_F"] = 10, ["MOUTH_F"] = 10};
         }
         return defaults;
     }
@@ -85,6 +87,11 @@ public static class ServerConfigurationExtensions {
     public static ServerOptions? GetServerOptions(this IConfiguration config) {
         var section = config.GetSection("Server");
         return section.Exists() ? section.Get<ServerOptions>() : null;
+    }
+
+    public static CachingOptions? GetCachingOptions(this IConfiguration config) {
+        var section = config.GetSection("Caching");
+        return section.Exists() ? section.Get<CachingOptions>() : null;
     }
 
     public static JsonSerializerOptions ConfigureJsonOptions(this JsonSerializerOptions? options) {
